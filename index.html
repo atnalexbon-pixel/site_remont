@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РемонтПро — Профессиональный ремонт квартир</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: #1a1a1a;
+            background-color: #f5f2ed;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #f5f2ed;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #e0ddd8;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            margin: 0 auto;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #5c6b4a;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            width: 50%;
+            padding: 100px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hero-subtitle::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: #1a1a1a;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .hero-title em {
+            color: #5c6b4a;
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: #5c6b4a;
+            color: white;
+            padding: 18px 35px;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .btn-primary:hover {
+            background: #4a5639;
+            transform: translateX(5px);
+        }
+
+        .btn-primary::after {
+            content: '→';
+            font-size: 18px;
+        }
+
+        .hero-image {
+            width: 50%;
+            position: relative;
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0ddd8;
+        }
+
+        .section-title-small {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        .view-all {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #1a1a1a;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s;
+        }
+
+        .view-all:hover {
+            color: #5c6b4a;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.05);
+        }
+
+        .service-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(92, 107, 74, 0.1) 0%, transparent 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .service-content {
+            padding: 30px;
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .service-name {
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .service-type {
+            font-size: 11px;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .service-location {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            display: flex;
+            justify-content: flex-end;
+            color: #5c6b4a;
+            text-decoration: none;
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .service-link:hover {
+            transform: translateX(5px);
+        }
+
+        /* Before/After Section */
+        .before-after {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .ba-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .ba-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ba-images {
+            display: flex;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ba-before, .ba-after {
+            width: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ba-before img, .ba-after img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ba-label {
+            position: absolute;
+            top: 20px;
+            padding: 8px 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 5;
+        }
+
+        .ba-before .ba-label {
+            left: 20px;
+        }
+
+        .ba-after .ba-label {
+            right: 20px;
+        }
+
+        .ba-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: white;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .ba-info {
+            padding: 30px 0;
+        }
+
+        .ba-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .ba-description {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+        }
+
+        .about-inner {
+            display: flex;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 45%;
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(92, 107, 74, 0.1) 0%, transparent 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .about-content {
+            width: 55%;
+        }
+
+        .about-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .about-label::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: #1a1a1a;
+        }
+
+        .about-title {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .about-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #1a1a1a;
+            color: #1a1a1a;
+            padding: 18px 35px;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            border-top: 1px solid #e0ddd8;
+            border-bottom: 1px solid #e0ddd8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60px;
+            background: #e0ddd8;
+        }
+
+        .stat-number {
+            font-size: 64px;
+            font-weight: normal;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .testimonial-card {
+            padding: 40px;
+            border: 1px solid #e0ddd8;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            border-color: #5c6b4a;
+            transform: translateY(-5px);
+        }
+
+        .testimonial-rating {
+            color: #5c6b4a;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-project {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Calculator Section */
+        .calculator {
+            padding: 100px 0;
+        }
+
+        .calculator-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            border: 1px solid #e0ddd8;
+        }
+
+        .calculator-title {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .calculator-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        .calc-group {
+            margin-bottom: 40px;
+        }
+
+        .calc-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 18px;
+        }
+
+        .calc-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        .calc-value {
+            font-size: 28px;
+            font-weight: normal;
+            color: #1a1a1a;
+            font-family: 'Georgia', serif;
+        }
+
+        .calc-value span {
+            font-size: 14px;
+            color: #666;
+            margin-left: 5px;
+        }
+
+        /* Custom Slider */
+        .custom-slider {
+            position: relative;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .slider-track {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e0ddd8;
+        }
+
+        .slider-fill {
+            position: absolute;
+            left: 0;
+            height: 2px;
+            background: #5c6b4a;
+            transition: width 0.1s;
+        }
+
+        .slider-thumb {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: #5c6b4a;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            cursor: grab;
+            transition: transform 0.15s, box-shadow 0.15s;
+            z-index: 2;
+        }
+
+        .slider-thumb:hover {
+            transform: scale(1.15);
+            box-shadow: 0 4px 12px rgba(92, 107, 74, 0.4);
+        }
+
+        .slider-thumb:active, .slider-thumb.dragging {
+            cursor: grabbing;
+            transform: scale(1.2);
+            box-shadow: 0 6px 16px rgba(92, 107, 74, 0.5);
+        }
+
+        .slider-ticks {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 30px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 11px;
+        }
+
+        .slider-tick {
+            font-size: 10px;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        /* Toggle Buttons */
+        .toggle-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 18px 20px;
+            border: 1px solid #e0ddd8;
+            background: #f5f2ed;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+        }
+
+        .toggle-btn:hover {
+            border-color: #5c6b4a;
+        }
+
+        .toggle-btn.active {
+            background: #5c6b4a;
+            border-color: #5c6b4a;
+            color: white;
+        }
+
+        .toggle-btn-title {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            font-family: 'Georgia', serif;
+        }
+
+        .toggle-btn-sub {
+            display: block;
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .toggle-btn.active .toggle-btn-sub {
+            opacity: 0.9;
+        }
+
+        /* Live Result */
+        .live-result {
+            margin-top: 50px;
+            padding: 40px;
+            background: #f5f2ed;
+            text-align: center;
+            border: 1px solid #e0ddd8;
+            transition: all 0.3s;
+        }
+
+        .live-result.updated {
+            animation: pulse 0.4s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .live-result-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .live-result-price {
+            font-size: 56px;
+            color: #5c6b4a;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .live-result-note {
+            font-size: 13px;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+
+        .calc-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: #5c6b4a;
+            color: white;
+            padding: 18px 40px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .calc-submit:hover {
+            background: #4a5639;
+            transform: translateX(5px);
+        }
+
+        .calc-submit::after {
+            content: '→';
+            font-size: 18px;
+        }
+
+        .calc-breakdown {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e0ddd8;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .breakdown-item {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .breakdown-item strong {
+            display: block;
+            font-size: 18px;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 60px;
+            background: white;
+        }
+
+        .contact-info {
+            padding-left: 100px;
+        }
+
+        .contact-info h2 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .contact-info p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .contact-form {
+            padding: 40px;
+            border: 1px solid #e0ddd8;
+        }
+
+        .contact-details {
+            padding: 40px;
+        }
+
+        .contact-logo {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .contact-logo span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #666;
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: #5c6b4a;
+            color: white;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .footer-right {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-right a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: opacity 0.3s;
+        }
+
+        .footer-right a:hover {
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content, .hero-image {
+                width: 100%;
+            }
+
+            .hero-image {
+                clip-path: none;
+                height: 50vh;
+            }
+
+            .services-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ba-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-inner {
+                flex-direction: column;
+            }
+
+            .about-image, .about-content {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                padding-left: 40px;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .about-title {
+                font-size: 36px;
+            }
+
+            .calc-breakdown {
+                grid-template-columns: 1fr;
+            }
+
+            .toggle-btn {
+                min-width: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero-content {
+                padding: 60px 20px;
+            }
+
+            .calculator-container {
+                padding: 30px 20px;
+            }
+
+            .live-result-price {
+                font-size: 40px;
+            }
+
+            .contact-info {
+                padding-left: 20px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            РЕМОНТПРО
+            <span>АТЕЛЬЕ</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#portfolio">Портфолио</a></li>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#testimonials">Отзывы</a></li>
+            <li><a href="#calculator">Калькулятор</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-subtitle">Ремонт, созданный с вниманием к деталям</div>
+            <h1 class="hero-title">Ремонт, который <em>преображает</em> жизнь.</h1>
+            <p class="hero-description">
+                РемонтПро — это команда профессионалов, создающая пространства, которые вдохновляют. 
+                Мы превращаем ваши идеи в реальность с точностью, качеством и заботой о каждой детали.
+            </p>
+            <a href="#calculator" class="btn-primary">Рассчитать стоимость</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://s6.iimage.su/s/29/gKcYmuKxy6PB0m4d1PC1c5XHI9jPB3b2KVPoWH5yD.jpg" alt="Ремонт квартиры до и после">
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title-small">Виды ремонта</div>
+                <a href="#portfolio" class="view-all">Смотреть все проекты →</a>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://s6.iimage.su/s/29/gysWQ0axMfIoij5GCFHh6Uy5myOB6GFB10PjILza1.jpg" alt="Косметический ремонт">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-header">
+                            <div class="service-name">Косметический ремонт</div>
+                            <div class="service-type">Быстро</div>
+                        </div>
+                        <div class="service-location">Обновление без капитальных изменений</div>
+                        <a href="#" class="service-link">→</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://s6.iimage.su/s/29/gw2kJWmxWKyY2oPdycskUYEeDe3FmEWStlNiw7G3j.jpg" alt="Капитальный ремонт">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-header">
+                            <div class="service-name">Капитальный ремонт</div>
+                            <div class="service-type">Комплексно</div>
+                        </div>
+                        <div class="service-location">Полная трансформация пространства</div>
+                        <a href="#" class="service-link">→</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://s6.iimage.su/s/29/gs6c3kTxV1yIrZ9VDJegl1hnVe1gi8jqcjfXKoIk8.jpg" alt="Дизайнерский ремонт">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-header">
+                            <div class="service-name">Дизайнерский ремонт</div>
+                            <div class="service-type">Премиум</div>
+                        </div>
+                        <div class="service-location">Эксклюзивные решения под ключ</div>
+                        <a href="#" class="service-link">→</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Section -->
+    <section class="before-after" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title-small">Примеры работ</div>
+                <a href="#" class="view-all">Больше проектов →</a>
+            </div>
+            <div class="ba-grid">
+                <div class="ba-card">
+                    <div class="ba-images">
+                        <div class="ba-before">
+                            <span class="ba-label">До</span>
+                            <img src="https://s6.iimage.su/s/29/gysWQ0axMfIoij5GCFHh6Uy5myOB6GFB10PjILza1.jpg" alt="До ремонта">
+                        </div>
+                        <div class="ba-divider"></div>
+                        <div class="ba-after">
+                            <span class="ba-label">После</span>
+                            <img src="https://s6.iimage.su/s/29/gw2kJWmxWKyY2oPdycskUYEeDe3FmEWStlNiw7G3j.jpg" alt="После ремонта">
+                        </div>
+                    </div>
+                    <div class="ba-info">
+                        <h3 class="ba-title">Квартира на Арбате</h3>
+                        <p class="ba-description">Полная трансформация 2-комнатной квартиры за 45 дней</p>
+                    </div>
+                </div>
+                <div class="ba-card">
+                    <div class="ba-images">
+                        <div class="ba-before">
+                            <span class="ba-label">До</span>
+                            <img src="https://s6.iimage.su/s/29/gKcYmuKxy6PB0m4d1PC1c5XHI9jPB3b2KVPoWH5yD.jpg" alt="До ремонта" style="object-position: right;">
+                        </div>
+                        <div class="ba-divider"></div>
+                        <div class="ba-after">
+                            <span class="ba-label">После</span>
+                            <img src="https://s6.iimage.su/s/29/gs6c3kTxV1yIrZ9VDJegl1hnVe1gi8jqcjfXKoIk8.jpg" alt="После ремонта">
+                        </div>
+                    </div>
+                    <div class="ba-info">
+                        <h3 class="ba-title">Студия в Москва-Сити</h3>
+                        <p class="ba-description">Современный дизайн с максимальным использованием пространства</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-inner">
+                <div class="about-image">
+                    <img src="https://s6.iimage.su/s/29/g0GUGf3xbde7hXUKkFdrpHqzlalC8zmzjhHlcZ9E7.jpg" alt="О компании РемонтПро - до и после ремонта кухни">
+                </div>
+                <div class="about-content">
+                    <div class="about-label">О компании</div>
+                    <h2 class="about-title">Мы создаем с ясностью.<br>Мы строим с заботой.</h2>
+                    <p class="about-text">
+                        Каждый проект начинается с понимания — как вы живете, работаете и отдыхаете. 
+                        Наш процесс основан на сотрудничестве, внимании к деталям и проверенных технологиях. 
+                        Мы не просто делаем ремонт — мы создаем пространство, в котором хочется жить.
+                    </p>
+                    <button class="btn-secondary">Узнать больше о нас</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">847+</div>
+                    <div class="stat-label">Выполненных проектов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Лет опыта</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">52</div>
+                    <div class="stat-label">Награды и сертификаты</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Довольных клиентов</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title-small">Отзывы клиентов</div>
+                <a href="#" class="view-all">Все отзывы →</a>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Профессионализм на высшем уровне. Ремонт выполнен точно в срок, 
+                        качество превзошло все ожидания. Особенно порадовало внимание к деталям."
+                    </p>
+                    <div class="testimonial-author">Анна Петрова</div>
+                    <div class="testimonial-project">3-комнатная квартира, 95 м²</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Отличная команда! Все сделали быстро, аккуратно и по разумной цене. 
+                        Рекомендую всем, кто ценит качество и надежность."
+                    </p>
+                    <div class="testimonial-author">Михаил Соколов</div>
+                    <div class="testimonial-project">Студия, 42 м²</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Второй раз обращаюсь в РемонтПро. Первый раз делали квартиру, 
+                        теперь — загородный дом. Результат всегда безупречный."
+                    </p>
+                    <div class="testimonial-author">Елена Волкова</div>
+                    <div class="testimonial-project">Загородный дом, 280 м²</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator" id="calculator">
+        <div class="container">
+            <div class="calculator-container">
+                <h2 class="calculator-title">Рассчитайте стоимость ремонта</h2>
+                <p class="calculator-subtitle">Перемещайте ползунки — цена обновится мгновенно</p>
+
+                <!-- Area Slider -->
+                <div class="calc-group">
+                    <div class="calc-label-row">
+                        <div class="calc-label">Площадь квартиры</div>
+                        <div class="calc-value"><span id="areaValue">60</span><span>м²</span></div>
+                    </div>
+                    <div class="custom-slider" id="areaSlider" data-min="20" data-max="300" data-value="60" data-step="1">
+                        <div class="slider-track"></div>
+                        <div class="slider-fill" id="areaFill"></div>
+                        <div class="slider-thumb" id="areaThumb"></div>
+                        <div class="slider-ticks">
+                            <span class="slider-tick">20</span>
+                            <span class="slider-tick">100</span>
+                            <span class="slider-tick">200</span>
+                            <span class="slider-tick">300</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Repair Type Toggle -->
+                <div class="calc-group">
+                    <div class="calc-label-row">
+                        <div class="calc-label">Тип ремонта</div>
+                    </div>
+                    <div class="toggle-group" id="repairTypeGroup">
+                        <div class="toggle-btn" data-value="cosmetic" data-price="8000">
+                            <span class="toggle-btn-title">Косметический</span>
+                            <span class="toggle-btn-sub">от 8 000 ₽/м²</span>
+                        </div>
+                        <div class="toggle-btn active" data-value="capital" data-price="15000">
+                            <span class="toggle-btn-title">Капитальный</span>
+                            <span class="toggle-btn-sub">от 15 000 ₽/м²</span>
+                        </div>
+                        <div class="toggle-btn" data-value="design" data-price="25000">
+                            <span class="toggle-btn-title">Дизайнерский</span>
+                            <span class="toggle-btn-sub">от 25 000 ₽/м²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rooms Slider -->
+                <div class="calc-group">
+                    <div class="calc-label-row">
+                        <div class="calc-label">Количество комнат</div>
+                        <div class="calc-value"><span id="roomsValue">2</span><span>комн.</span></div>
+                    </div>
+                    <div class="custom-slider" id="roomsSlider" data-min="1" data-max="6" data-value="2" data-step="1">
+                        <div class="slider-track"></div>
+                        <div class="slider-fill" id="roomsFill"></div>
+                        <div class="slider-thumb" id="roomsThumb"></div>
+                        <div class="slider-ticks">
+                            <span class="slider-tick">1</span>
+                            <span class="slider-tick">2</span>
+                            <span class="slider-tick">3</span>
+                            <span class="slider-tick">4</span>
+                            <span class="slider-tick">5</span>
+                            <span class="slider-tick">6+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deadline Toggle -->
+                <div class="calc-group">
+                    <div class="calc-label-row">
+                        <div class="calc-label">Сроки выполнения</div>
+                    </div>
+                    <div class="toggle-group" id="deadlineGroup">
+                        <div class="toggle-btn" data-value="urgent" data-multiplier="1.3">
+                            <span class="toggle-btn-title">Срочно</span>
+                            <span class="toggle-btn-sub">до 30 дней · +30%</span>
+                        </div>
+                        <div class="toggle-btn active" data-value="standard" data-multiplier="1.0">
+                            <span class="toggle-btn-title">Стандарт</span>
+                            <span class="toggle-btn-sub">30–60 дней</span>
+                        </div>
+                        <div class="toggle-btn" data-value="flexible" data-multiplier="0.95">
+                            <span class="toggle-btn-title">Гибкий</span>
+                            <span class="toggle-btn-sub">60+ дней · −5%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Result -->
+                <div class="live-result" id="liveResult">
+                    <div class="live-result-label">Примерная стоимость вашего ремонта</div>
+                    <div class="live-result-price" id="livePrice">900 000 ₽</div>
+                    <div class="live-result-note">Точная смета после бесплатного замера</div>
+                    <button class="calc-submit" id="submitCalc">Получить точный расчёт</button>
+                    <div class="calc-breakdown">
+                        <div class="breakdown-item">
+                            <strong id="bdArea">60 м²</strong>
+                            Площадь
+                        </div>
+                        <div class="breakdown-item">
+                            <strong id="bdType">Капитальный</strong>
+                            Тип ремонта
+                        </div>
+                        <div class="breakdown-item">
+                            <strong id="bdTime">~45 дней</strong>
+                            Срок работ
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container" style="display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 60px; width: 100%;">
+            <div class="contact-info" style="padding-left: 60px;">
+                <h2>Давайте создадим<br>что-то исключительное.</h2>
+                <p>Расскажите о вашем проекте, и наша команда свяжется с вами в ближайшее время.</p>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label class="form-label" style="display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;color:#666;">Имя</label>
+                        <input type="text" class="form-input" style="width:100%;padding:15px;border:1px solid #e0ddd8;font-family:'Georgia',serif;font-size:16px;background:#f5f2ed;" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label class="form-label" style="display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;color:#666;">Email</label>
+                        <input type="email" class="form-input" style="width:100%;padding:15px;border:1px solid #e0ddd8;font-family:'Georgia',serif;font-size:16px;background:#f5f2ed;" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label class="form-label" style="display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;color:#666;">Телефон</label>
+                        <input type="tel" class="form-input" style="width:100%;padding:15px;border:1px solid #e0ddd8;font-family:'Georgia',serif;font-size:16px;background:#f5f2ed;" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label class="form-label" style="display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;color:#666;">Расскажите о вашем проекте</label>
+                        <textarea class="form-textarea" style="width:100%;padding:15px;border:1px solid #e0ddd8;font-family:'Georgia',serif;font-size:16px;background:#f5f2ed;min-height:120px;" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                        Отправить заявку
+                    </button>
+                </form>
+            </div>
+            <div class="contact-details">
+                <div class="contact-logo">
+                    РЕМОНТПРО
+                    <span>АТЕЛЬЕ</span>
+                </div>
+                <div class="contact-item">
+                    <strong>Адрес</strong>
+                    ул. Строителей, 15, офис 302<br>
+                    Москва, 123456
+                </div>
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    info@remontpro.ru
+                </div>
+                <div class="contact-item">
+                    <strong>Телефон</strong>
+                    +7 (495) 123-45-67
+                </div>
+                <div class="contact-item" style="margin-top: 30px;">
+                    <strong>Социальные сети</strong>
+                    Instagram | Telegram | VK
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-left">
+            © 2026 РЕМОНТПРО АТЕЛЬЕ. ВСЕ ПРАВА ЗАЩИЩЕНЫ.
+        </div>
+        <div class="footer-right">
+            <a href="#">Политика конфиденциальности</a>
+            <a href="#">Условия использования</a>
+        </div>
+    </footer>
+
+    <script>
+        // ===== Custom Slider Logic =====
+        function initSlider(sliderId, valueId, fillId, thumbId, callback) {
+            const slider = document.getElementById(sliderId);
+            const valueEl = document.getElementById(valueId);
+            const fillEl = document.getElementById(fillId);
+            const thumbEl = document.getElementById(thumbId);
+
+            const min = parseFloat(slider.dataset.min);
+            const max = parseFloat(slider.dataset.max);
+            const step = parseFloat(slider.dataset.step);
+            let value = parseFloat(slider.dataset.value);
+
+            function updateVisuals(val) {
+                const percent = ((val - min) / (max - min)) * 100;
+                thumbEl.style.left = `calc(${percent}% - 11px)`;
+                fillEl.style.width = `${percent}%`;
+                valueEl.textContent = val;
+            }
+
+            function getValueFromEvent(e) {
+                const rect = slider.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                let percent = (clientX - rect.left) / rect.width;
+                percent = Math.max(0, Math.min(1, percent));
+                let raw = min + percent * (max - min);
+                let stepped = Math.round(raw / step) * step;
+                return Math.max(min, Math.min(max, stepped));
+            }
+
+            function startDrag(e) {
+                e.preventDefault();
+                thumbEl.classList.add('dragging');
+                const newVal = getValueFromEvent(e);
+                value = newVal;
+                slider.dataset.value = value;
+                updateVisuals(value);
+                if (callback) callback(value);
+            }
+
+            function onDrag(e) {
+                if (!thumbEl.classList.contains('dragging')) return;
+                e.preventDefault();
+                const newVal = getValueFromEvent(e);
+                value = newVal;
+                slider.dataset.value = value;
+                updateVisuals(value);
+                if (callback) callback(value);
+            }
+
+            function endDrag() {
+                thumbEl.classList.remove('dragging');
+            }
+
+            thumbEl.addEventListener('mousedown', startDrag);
+            thumbEl.addEventListener('touchstart', startDrag, { passive: false });
+            slider.addEventListener('mousedown', startDrag);
+            slider.addEventListener('touchstart', startDrag, { passive: false });
+
+            document.addEventListener('mousemove', onDrag);
+            document.addEventListener('touchmove', onDrag, { passive: false });
+
+            document.addEventListener('mouseup', endDrag);
+            document.addEventListener('touchend', endDrag);
+
+            updateVisuals(value);
+        }
+
+        // ===== Toggle Buttons Logic =====
+        function initToggleGroup(groupId, callback) {
+            const group = document.getElementById(groupId);
+            const buttons = group.querySelectorAll('.toggle-btn');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    if (callback) callback(btn);
+                });
+            });
+        }
+
+        // ===== Calculator State =====
+        let calcState = {
+            area: 60,
+            repairType: 'capital',
+            pricePerM2: 15000,
+            rooms: 2,
+            deadline: 'standard',
+            multiplier: 1.0
+        };
+
+        function formatPrice(num) {
+            return Math.round(num).toLocaleString('ru-RU') + ' ₽';
+        }
+
+        function calculateTotal() {
+            let total = calcState.area * calcState.pricePerM2;
+
+            const roomMultipliers = { 1: 1.0, 2: 1.15, 3: 1.30, 4: 1.45, 5: 1.60, 6: 1.75 };
+            total *= roomMultipliers[calcState.rooms] || 1.75;
+
+            total *= calcState.multiplier;
+
+            return total;
+        }
+
+        function updateLiveResult() {
+            const total = calculateTotal();
+            const priceEl = document.getElementById('livePrice');
+            const resultEl = document.getElementById('liveResult');
+
+            priceEl.textContent = formatPrice(total);
+
+            document.getElementById('bdArea').textContent = calcState.area + ' м²';
+            const typeNames = { cosmetic: 'Косметический', capital: 'Капитальный', design: 'Дизайнерский' };
+            document.getElementById('bdType').textContent = typeNames[calcState.repairType];
+            
+            const timeEstimates = { cosmetic: '~20 дней', capital: '~45 дней', design: '~75 дней' };
+            document.getElementById('bdTime').textContent = timeEstimates[calcState.repairType];
+
+            resultEl.classList.remove('updated');
+            void resultEl.offsetWidth;
+            resultEl.classList.add('updated');
+        }
+
+        // ===== Initialize =====
+        initSlider('areaSlider', 'areaValue', 'areaFill', 'areaThumb', (val) => {
+            calcState.area = val;
+            updateLiveResult();
+        });
+
+        initSlider('roomsSlider', 'roomsValue', 'roomsFill', 'roomsThumb', (val) => {
+            calcState.rooms = val;
+            updateLiveResult();
+        });
+
+        initToggleGroup('repairTypeGroup', (btn) => {
+            calcState.repairType = btn.dataset.value;
+            calcState.pricePerM2 = parseFloat(btn.dataset.price);
+            updateLiveResult();
+        });
+
+        initToggleGroup('deadlineGroup', (btn) => {
+            calcState.deadline = btn.dataset.value;
+            calcState.multiplier = parseFloat(btn.dataset.multiplier);
+            updateLiveResult();
+        });
+
+        updateLiveResult();
+
+        document.getElementById('submitCalc').addEventListener('click', () => {
+            const total = calculateTotal();
+            alert(`Спасибо за интерес!\n\nПримерная стоимость: ${formatPrice(total)}\n\nНаш менеджер свяжется с вами в течение 30 минут для уточнения деталей.`);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .testimonial-card, .ba-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
